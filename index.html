@@ -1,1 +1,366 @@
 this is my personal Github Pages site.
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Cá Nhân | Nguyễn Nhật</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --sub: #94a3b8;
+            --main: #38bdf8;
+        }
+
+        body.light {
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --sub: #64748b;
+            --main: #0284c7;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: .3s;
+            line-height: 1.6;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--main);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: var(--main);
+        }
+
+        .theme-btn {
+            border: none;
+            background: var(--card);
+            color: var(--text);
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        section {
+            padding: 90px 10%;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 5vw, 60px);
+            margin: 15px 0;
+        }
+
+        .hero h1 span {
+            color: var(--main);
+        }
+
+        .hero p {
+            color: var(--sub);
+            max-width: 550px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: var(--main);
+            color: #082f49;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .avatar {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: var(--card);
+            border: 5px solid var(--main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+        }
+
+        .section-title {
+            font-size: 35px;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .section-title span {
+            color: var(--main);
+        }
+
+        .about {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 35px;
+            max-width: 850px;
+            margin: auto;
+            color: var(--sub);
+        }
+
+        .skills, .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 12px;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-bottom: 3px solid var(--main);
+        }
+
+        .card h3 {
+            color: var(--main);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--sub);
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: var(--sub);
+            margin: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: var(--card);
+            color: var(--sub);
+        }
+
+        @media(max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .avatar {
+                width: 200px;
+                height: 200px;
+                font-size: 70px;
+            }
+
+            section {
+                padding: 65px 7%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MENU -->
+    <nav>
+        <div class="logo">MY PROFILE.</div>
+
+        <ul>
+            <li><a href="#home">Trang chủ</a></li>
+            <li><a href="#about">Giới thiệu</a></li>
+            <li><a href="#skills">Kỹ năng</a></li>
+            <li><a href="#projects">Dự án</a></li>
+            <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+
+        <button class="theme-btn" onclick="toggleTheme()">
+            🌙 / ☀️
+        </button>
+    </nav>
+
+    <!-- TRANG CHỦ -->
+    <section class="hero" id="home">
+        <div>
+            <p>👋 XIN CHÀO, TÔI LÀ</p>
+
+            <h1>Nguyễn <span>Nhật</span></h1>
+
+            <h2>Welcome to my personal website!</h2>
+
+            <p>
+                Đây là website cá nhân của tôi.
+                Nơi chia sẻ thông tin, kỹ năng,
+                những dự án và hành trình phát triển bản thân.
+            </p>
+
+            <a href="#about" class="btn">Khám phá thêm</a>
+        </div>
+
+        <div class="avatar">👨‍💻</div>
+    </section>
+
+    <!-- GIỚI THIỆU -->
+    <section id="about">
+        <h2 class="section-title">
+            Về <span>tôi</span>
+        </h2>
+
+        <div class="about">
+            <p>
+                Xin chào! Tôi là Nguyễn Nhật.
+                Tôi là người yêu thích công nghệ,
+                sáng tạo và luôn mong muốn học hỏi
+                những điều mới.
+            </p>
+
+            <p>
+                Mục tiêu của tôi là không ngừng phát triển
+                kỹ năng, tích lũy kinh nghiệm và tạo ra
+                những sản phẩm có giá trị.
+            </p>
+        </div>
+    </section>
+
+    <!-- KỸ NĂNG -->
+    <section id="skills">
+        <h2 class="section-title">
+            Kỹ năng <span>của tôi</span>
+        </h2>
+
+        <div class="skills">
+            <div class="card">
+                <h3>HTML</h3>
+                <p>Xây dựng cấu trúc website.</p>
+            </div>
+
+            <div class="card">
+                <h3>CSS</h3>
+                <p>Thiết kế giao diện đẹp mắt.</p>
+            </div>
+
+            <div class="card">
+                <h3>JavaScript</h3>
+                <p>Tạo tương tác cho website.</p>
+            </div>
+
+            <div class="card">
+                <h3>Creative</h3>
+                <p>Sáng tạo và giải quyết vấn đề.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DỰ ÁN -->
+    <section id="projects">
+        <h2 class="section-title">
+            Dự án <span>nổi bật</span>
+        </h2>
+
+        <div class="projects">
+            <div class="card">
+                <h3>Project 01</h3>
+                <p>Website giới thiệu cá nhân.</p>
+            </div>
+
+            <div class="card">
+                <h3>Project 02</h3>
+                <p>Website bán hàng trực tuyến.</p>
+            </div>
+
+            <div class="card">
+                <h3>Project 03</h3>
+                <p>Ứng dụng quản lý công việc.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIÊN HỆ -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">
+            Liên hệ <span>với tôi</span>
+        </h2>
+
+        <p>📧 Email: your-email@gmail.com</p>
+        <p>📘 Facebook: facebook.com/your-profile</p>
+        <p>💻 GitHub: github.com/your-username</p>
+
+        <a href="mailto:your-email@gmail.com" class="btn">
+            Gửi email cho tôi
+        </a>
+    </section>
+
+    <footer>
+        © 2026 Nguyễn Nhật | Designed with ❤️
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle("light");
+        }
+    </script>
+
+</body>
+</html>
